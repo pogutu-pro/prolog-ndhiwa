@@ -11,6 +11,10 @@ Prolog program for checking rural road condition and maintenance priority in Ndh
 
 > The road records here are demo data. They are marked `DEMO ...` and are not real inspection records.
 
+## Demo Video
+
+[Watch the demo video](prolog.mp4)
+
 ## 1. Purpose
 
 RoadWatch Ndhiwa keeps road records and uses Prolog rules to work out road condition, possible causes of damage, risk, maintenance priority and recommended actions. The report also shows the evidence behind each result.
