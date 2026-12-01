@@ -1,5 +1,9 @@
 % RoadWatch Ndhiwa - Simple KRR Example in SWI-Prolog
 
+:- consult('input.pl').
+
+:- dynamic road/2, drainage/2, potholes/2, rainfall/2.
+
 % Facts: road characteristics
 road(riat_road, murram).
 road(town_road, tarmac).

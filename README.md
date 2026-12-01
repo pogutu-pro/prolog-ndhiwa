@@ -20,11 +20,13 @@ A small Prolog program for demonstrating Knowledge Representation and Reasoning 
 - Queries: asking questions about roads.
 - Inference: getting answers from facts and rules.
 - Unification and backtracking: Prolog matching variables and finding more than one solution.
+- User input: `check_road.` asks for road details and shows recommendations.
 
 ## Files
 
 ```text
 roadwatch.pl
+input.pl
 prolog.mp4
 README.md
 ```
@@ -42,16 +44,21 @@ swipl -q roadwatch.pl
 Road = riat_road ;
 Road = farm_track.
 
-?- high_risk(Road).
-Road = riat_road ;
-Road = farm_track.
-
 ?- recommendation(riat_road, Action).
 Action = 'Urgent pothole repair' ;
 Action = 'Improve drainage'.
 
-?- recommendation(Road, 'Routine monitoring').
-Road = town_road.
+?- check_road.
+--- Check a road ---
+Road name: Test Road
+Road type:
+  1. murram
+  2. tarmac
+Enter number: 1
+...
+Recommendations for Test Road:
+- Urgent pothole repair
+Done.
 ```
 
 We used AI to help with some parts of the project, but we understand the code and can explain how it works.
