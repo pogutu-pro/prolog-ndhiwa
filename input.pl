@@ -1,8 +1,7 @@
-% input.pl - simple terminal input for testing RoadWatch rules
+% input.pl - simple numbered input for testing RoadWatch
 
 :- use_module(library(readutil), [read_line_to_string/2]).
 
-% Ask a question and return one value from Options.
 ask(Question, Options, Value) :-
     write(Question), nl,
     print_options(Options, 1),
@@ -12,7 +11,7 @@ ask(Question, Options, Value) :-
     ( catch(number_string(N, Line), _, fail),
       nth1(N, Options, Value)
     -> !
-    ;  write('Please enter a valid number.'), nl, fail
+    ;  write('Invalid number, try again.'), nl, fail
     ).
 
 print_options([], _).
@@ -21,12 +20,18 @@ print_options([H|T], N) :-
     N1 is N + 1,
     print_options(T, N1).
 
-% Ask user for road details, then show recommendations.
 check_road :-
-    nl, write('--- Check a road ---'), nl,
+    nl, write('--- RoadWatch Check ---'), nl,
+    ask('Choose road:', [riat_road, town_road, farm_track, enter_new_road], Choice),
+    ( Choice == enter_new_road
+    -> new_road(_)
+    ;  show_recommendations(Choice)
+    ).
+
+new_road(Name) :-
     write('Road name: '),
-    read_line_to_string(user_input, Name0),
-    (Name0 == "" -> Name = user_road ; atom_string(Name, Name0)),
+    read_line_to_string(user_input, Line),
+    (Line == "" -> Name = user_road ; atom_string(Name, Line)),
     ask('Road type:', [murram, tarmac], Type),
     ask('Drainage:', [good, poor], Drainage),
     ask('Potholes:', [none, moderate, severe], Potholes),
@@ -35,13 +40,16 @@ check_road :-
     assertz(drainage(Name, Drainage)),
     assertz(potholes(Name, Potholes)),
     assertz(rainfall(Name, Rain)),
+    show_recommendations(Name),
+    retractall(road(Name, _)),
+    retractall(drainage(Name, _)),
+    retractall(potholes(Name, _)),
+    retractall(rainfall(Name, _)).
+
+show_recommendations(Name) :-
     nl, format('Recommendations for ~w:~n', [Name]),
     findall(A, recommendation(Name, A), Actions),
     ( Actions == [] -> write('- No recommendation found.'), nl
     ; forall(member(A, Actions), format('- ~w~n', [A]))
     ),
-    retractall(road(Name, _)),
-    retractall(drainage(Name, _)),
-    retractall(potholes(Name, _)),
-    retractall(rainfall(Name, _)),
     write('Done.'), nl.
