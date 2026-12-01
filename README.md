@@ -7,7 +7,7 @@ Prolog program for checking rural road condition and maintenance priority in Ndh
 | Name | Registration Number |
 |---|---|
 | Paul Ogutu Odhiambo | C026-01-0983/2025 |
-| Jane Thanabi | C026-01-0953/2025 |
+| Jane Thananga| C026-01-0953/2025 |
 
 > The road records here are demo data. They are marked `DEMO ...` and are not real inspection records.
 
