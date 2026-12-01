@@ -1,4 +1,5 @@
-% input.pl - simple numbered input for testing RoadWatch
+% input.pl - numbered terminal input for RoadWatch
+% Use check_road. to pick a demo road or enter a new one.
 
 :- use_module(library(readutil), [read_line_to_string/2]).
 
@@ -24,11 +25,11 @@ check_road :-
     nl, write('--- RoadWatch Check ---'), nl,
     ask('Choose road:', [riat_road, town_road, farm_track, enter_new_road], Choice),
     ( Choice == enter_new_road
-    -> new_road(_)
+    -> new_road
     ;  show_recommendations(Choice)
     ).
 
-new_road(Name) :-
+new_road :-
     write('Road name: '),
     read_line_to_string(user_input, Line),
     (Line == "" -> Name = user_road ; atom_string(Name, Line)),

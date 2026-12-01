@@ -1,4 +1,14 @@
-% RoadWatch Ndhiwa - Simple KRR Example in SWI-Prolog
+% RoadWatch Ndhiwa
+%
+% This program shows basic knowledge representation and reasoning in Prolog.
+% Facts: road type, drainage, potholes and rainfall for each road.
+% Rules: work out bad condition, high risk and maintenance recommendations.
+%
+% Try these queries:
+%   bad_condition(Road).
+%   high_risk(Road).
+%   recommendation(riat_road, Action).
+%   check_road.
 
 :- consult('input.pl').
 
